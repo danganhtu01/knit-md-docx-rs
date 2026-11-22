@@ -1,6 +1,6 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-11-21T04:16:48+07** — K-009 Done and moved to [`TODO_LEDGER.csv`](TODO_LEDGER.csv): knit-md-docx v0.3.1 released with byte-stable hyperlink rels, and terminal-config pins it (os-config ed3ae08); [`HISTORY.toml`](HISTORY.toml) started with EV-0001 (C-67). Open: K-008 in [`TODO.csv`](TODO.csv), held to a later round by his decision. check-graph 0 errors 0 warnings.
+> **last write-back: 2026-11-22T08:25:18+07:00** — Verified the TOML stores and both task CSV round trips. The task CSVs remain authoritative pending the Notion writer switch. See EV-0002 in [`HISTORY.toml`](HISTORY.toml). K-008 remains deferred in [`TODO.csv`](TODO.csv).
 
 The owner's fork of [bokuweb/docx-rs](https://github.com/bokuweb/docx-rs), a `.docx` writer and
 reader in Rust. The crate in [`docx-core/`](docx-core/) is published under the package name
