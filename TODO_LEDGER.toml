@@ -1,0 +1,83 @@
+# task_done records (conventions.md C-64). One field a line, written by the records tool; a hand edit stays allowed and records check reads it.
+
+[[task_done]]
+id = "K-001"
+status = "Done"
+task = "Make the knitter lay out English, German and Italian text correctly: stop writing the East Asian compatibility flags (w:balanceSingleByteDoubleByteWidth, w:useFELayout) by default in docx-core, write a document-default w:lang, and let the CLI choose the language"
+raised = "2026-09-24"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+details = "Repo: knit-md-docx-rs; knit-md-docx. Due: none dated.\nSource: Owner via the chief, R-0930 2026-09-24T14:13:50+07: \"Fix the tool to allow for English, German, Italian texts\". R-0931 14:15:36: the fix belongs in knit-md-docx-rs. R-0932 14:19:19: \"There is no rush fixing the knit tools\"\nNotes: Measured by the fleet: the flag made LibreOffice mis-measure ≈ and ẹ and push words past the right margin (llm-skills 2937fe2 strips it after the fact). Flag sites: docx-core/src/documents/settings.rs, docx-core/src/xml_builder/elements.rs"
+
+[[task_done]]
+id = "K-002"
+status = "Done"
+task = "Make danganhtu01/knit-md-docx public on GitHub"
+raised = "2026-09-24"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+subproject = "knit-md-docx"
+details = "Repo: knit-md-docx. Due: none dated.\nSource: Owner via the chief, R-0932 2026-09-24T14:19:19+07: \"Make the tool public\"\nNotes: PRIVATE on 2026-09-24; knit-md-docx-rs is already PUBLIC. Check the history for anything that must not go public before flipping it"
+
+[[task_done]]
+id = "K-003"
+status = "Done"
+task = "Release the CLI for terminal-config: a tag-triggered GitHub release with x86_64-unknown-linux-musl, an x86_64-pc-windows-msvc zip and SHA256SUMS; the docx-rs path dependency buildable in CI; knit-md-docx --version printing plain semver; then send the tag to the chief for os-config"
+raised = "2026-09-24"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+subproject = "knit-md-docx"
+details = "Repo: knit-md-docx. Due: none dated.\nSource: Owner via the chief, R-0930: \"make that rust tool a dependency of terminal-config\"; R-0932: \"terminal-config is to install the tool on every machine for terminal based md knit to docx\"\nNotes: Shape asked for by os-config (plan d751f65 in its LOOP.md), carried by the chief 2026-09-24"
+
+[[task_done]]
+id = "K-005"
+status = "Superseded"
+task = "Keep or remove upstream's JavaScript and TypeScript in the fork"
+raised = "2026-10-06"
+note = "Answered by his R-1580, fleet-wide: current code stays in its language"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+details = "The fleet's convention C-2 (R-1485) is Rust and shell; verify-project's lang-other check flagged 152 files here:\n- docx-wasm/ (145 files): bokuweb's npm package docx-wasm, the JS binding of docx-rs.\n- docs/ (3 files): its built demo page.\n- docx-core/bindings/ (4 files): TypeScript types ts-rs generates from the Rust structs.\nAll are upstream's, none written in the fork, none used by the pair.\nOptions were: name them an exception as upstream's outward-facing JS SDK, or delete docx-wasm/ and docs/ from the fork (more conflicts at each upstream merge).\nThe CI's node 20 (latest 26) is held by a pin: line in the registry entry.\nThe JSON beside it (package.json, the tsconfig files, renovate.json, hello.json) took lang-exception lines citing R-0005, as formats npm, TypeScript, Renovate and upstream chose.\nSource: atlas cross-check dce1320 and verify-project lang-other, carried by the chief in the R-1487 sweep of 2026-10-06.\nRetired 2026-10-09: his words 2026-10-07T13:18:09+07 (R-1580): \"Keep the current languages. New work are built according to the rules. Current ones stay. Do not waste time to port the working codes\"; 13:19:58: \"D5 applied fleet wide\". verify-project now reads: lang-other OK, 152 kept from before R-1580. The files stay."
+
+[[task_done]]
+id = "K-006"
+status = "Superseded"
+task = "Rewrite or accept a 2026-07-26 commit authored by FinFan's account"
+raised = "2026-10-06"
+note = "Answered by C-7 (R-1854): a commit from before the rule is history"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+details = "Commit 948d95e (2026-07-26, \"WIP: pre-migration state snapshot 2026-07-26 (automated)\", 2 files in docx-core) is authored \"Claude <claude.01@finfan.vn>\", FinFan's account, not his (C-7, R-0410; R-1147).\nOptions were: rewrite the author to danganhtu01, or accept it with a written exception.\nA rewrite force-pushes main and changes the 9 commits after it. One of them is a2b3f2e, which knit-md-docx's DOCX_RS_REV pins and the v0.2.0 release was built from, so DOCX_RS_REV would move to the rewritten commit.\nThe commit is also on origin/archive/main/202607301007VN-p2.\nNot rewritten by the assistant: rewriting pushed history is his call. knit-md-docx has no such commit (all its commits are by danganhtu01).\nSource: verify-project author check (llm-skills b5c97b9), carried by the chief 2026-10-06.\nRetired 2026-10-09: conventions.md C-7 now says \"A commit made before the rule is history (R-1854 ... knit-md-docx-rs 948d95e ...): only a force-push could change it, and that is his\", and the author check reads only commits from 2026-08-21. verify-project reads: author OK. A force-push stays his to order."
+
+[[task_done]]
+id = "K-004"
+status = "Done"
+task = "Port or retire the two unmerged knit-md-docx theme branches"
+raised = "2026-09-24"
+note = "Ported, 2026-10-10: knit-md-docx 59e48d2; branches under archive/ (CA-0028, decided under C-39)"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+subproject = "knit-md-docx"
+details = "Two branches of knit-md-docx from 2026-06-09 were never merged: feat/configurable-fonts-sizes-colours and feat/configurable-fonts-sizes-colours-rebased-20260815.\nThey carry configurable fonts, sizes and colours (CLI flags and TOML themes) and a crate rename to knit-md-docx. The first also switches to the crates.io knit-md-docx-rs, which the path-dependency decision in 67fd7a0 went against.\nDecide: port the themes onto main, or retire the branches.\nSource: found by the assistant 2026-09-24 while checking the history before the repository went public.\nDone 2026-10-10 under the chief's poll 8527 (speed builds along), decided under C-39 (ease of use): the themes were ported, not retired, as knit-md-docx 59e48d2 (--config theme.toml, the size, colour and fill flags, and a theme `lang` key beside --lang; toml 1). Not ported: the crate rename (ff-lc-app calls rust_knit_md_docx) and the crates.io dependency (67fd7a0 keeps the path dependency). The branches moved to archive/feat/configurable-fonts-sizes-colours (02767ed) and archive/feat/configurable-fonts-sizes-colours-rebased-20260815 (269e04e) on origin, so no commit was lost."
+
+[[task_done]]
+id = "K-007"
+status = "Done"
+task = "Release knit-md-docx v0.3.0 so installed machines get the themes"
+raised = "2026-10-18"
+note = "Serves R-0932: terminal-config installs the tool on every machine, so the installed release should match main. Built and gated 2026-10-24 on his 13746 (R-2716, the chief's CA-A-0142); released on his Approve and run of card 13764 (R-2343). Waits on os-config to move terminal-config's pins.conf (peer e9eb02b9); lanes stood down by his 13755 (R-2719)"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+subproject = "knit-md-docx"
+details = "Built 2026-10-24, each unit by a builder in a short-lived worktree with a critic gate, all PASS, landed by land.sh on knit-md-docx main:\n- 494f976 (k007-lint): the 7 clippy collapsible-if errors collapsed into let chains, cargo fmt over src and tests, and release.yml lints (fmt --check, clippy -D warnings) before it tests, on Linux.\n- f0aee31 (k007-release): version 0.3.0, DOCX_RS_REV 0f5a3a0 (the hub's main; docx-core changed since a2b3f2e only by the edition 2024 move). Locally: tests pass, the static musl binary prints 0.3.0, the msvc target checks.\n- 0a90724 (k007-script): scripts/release.sh tags the commit, follows the Release run, verifies SHA256SUMS and prints the two checksums; scripts/test-release.sh, 39 passed. Its critic's Low notes are K-008. Not offered to the script store (C-55): it is fixed to this one repository by C-60, and no stored script tags a release (script-store INDEX.md read 2026-10-24).\nReleased: his Approve and run on card 13764 reached this agent at 2026-10-24T08:57+07; the step exited 0 (bridge log 56ae835bffa4). Release run 40052076524 succeeded; https://github.com/danganhtu01/knit-md-docx/releases/tag/v0.3.0 holds both assets and SHA256SUMS, checked again with sha256sum -c --strict, and the musl binary prints 0.3.0. linux 70a9ac8eef5e19f919be4c44b4b481ce6469b2d47275b3d7455ca99562cd4705, windows 442a593f2c16b00a062c300cb338e3437ebb6b5f01f8d51e765c0b6afbc8dd4f.\nSent to os-config 2026-10-24T09:00:51+07 (peer e9eb02b9): KNIT_MD_DOCX_PIN=0.3.0 and the two SHA-256 for terminal-config's pins.conf lines 148, 153 and 156 (its file, not this agent's; it pins 0.2.0 now). Done when pins.conf holds 0.3.0.\nDone 2026-10-31: terminal-config@9496437 (OC-T-0028, on origin/master; kept by 942748c) sets KNIT_MD_DOCX_PIN=0.3.0 at pins.conf line 148 with both SHA-256 at lines 153 and 156, byte-equal to the release's (read 2026-10-31); closed on the chief's 95bdf199. Rollout to machines is os-config's card."
+
+[[task_done]]
+id = "K-009"
+status = "Done"
+task = "Make the hyperlink relationships in document.xml.rels come out in a stable order"
+raised = "2026-10-31"
+note = "Claimed 2026-11-15 by the knit-md-docx-rs lane for the chief's coding round. Built on lane/K-009 at 6d8a640: cargo test passes on corsair (284+40+20 existing, 6 new stability tests); clippy not run, a known gap: corsair's 1.99 toolchain lacks cargo-clippy, and the chief has asked windows-corsair to add it to the build image; critic PASS (static), critic-security PASS with Low notes, two fixed in 6d8a640. Landed on main as d9f3c04 on 2026-11-15 (archive/main/202611151553VN); the merged tree equals the tested code, and cargo test passes on corsair at main 5a2a44a. Release prepared: knit-md-docx main fba9461 (landed 2026-11-15, archive/main/202611151923VN) is 0.3.1 with DOCX_RS_REV at 3f04093; its 72 tests pass on corsair at 5f65493 with the fork beside it; fmt and clippy not run there (corsair lacks both), the release workflow runs them. Released as knit-md-docx v0.3.1 on his Approve and run of card 23574, 2026-11-15 (Release run 43713978878 succeeded, its Lint step with fmt and clippy included; linux 468dfbea455d283a8f6d6cf65a6a3176b63bec441da8e9b971a795459d06cad1, windows bd888e6867f282f1caf010cded80d4c7a1d20c79d38799f85071411116eaf21c). terminal-config's pins.conf pins KNIT_MD_DOCX_PIN=0.3.1, landed by os-config on its master as ed3ae08 on 2026-11-16 (OC-T-0073, both sha256 lines re-derived and equal); machines pick it up at their next install run. Done 2026-11-21. Serves R-2740 (finfan's hand-off pack, finfan@1051a6b): a rebuilt pack's manifest hashes change with no content change, because the docx is not byte-stable when a note has links. Routed by the chief's 43ec7b86 (2026-10-25)"
+assistant = "knit_md_docx_rs"
+project = "knit-md-docx-rs"
+subproject = "docx-core"
+details = "Cause, read 2026-10-31: docx-core/src/documents/mod.rs collects hyperlink rIds into a HashMap (line 969) and emits them with for (id, d) in hyperlink_map (line 1143), so the rels order follows the hash seed. Fix: a BTreeMap keyed by rId (or insertion order), plus a test that two builds of one document with several links give equal bytes; check the other HashMap-fed parts of the package for the same. Then release knit-md-docx 0.3.1 by K-007's path (DOCX_RS_REV, scripts/release.sh as his run card, pins to os-config). Build by a builder with a critic gate."
