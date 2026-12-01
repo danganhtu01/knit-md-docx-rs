@@ -1,6 +1,6 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-11-22T08:25:18+07:00** — Verified the TOML stores and both task CSV round trips. The task CSVs remain authoritative pending the Notion writer switch. See EV-0002 in [`HISTORY.toml`](HISTORY.toml). K-008 remains deferred in [`TODO.csv`](TODO.csv).
+> **last write-back: 2026-12-01T14:33:17+07:00** — The task stores switched to TOML after the Notion writer gained records support. Both CSV exports were verified byte for byte. K-008 remains deferred. See [HISTORY.toml](HISTORY.toml).
 
 The owner's fork of [bokuweb/docx-rs](https://github.com/bokuweb/docx-rs), a `.docx` writer and
 reader in Rust. The crate in [`docx-core/`](docx-core/) is published under the package name
@@ -33,15 +33,16 @@ Consumers outside the pair, found from their code (first 2026-09-24, rechecked 2
 
 | File | Role |
 | --- | --- |
-| [`TODO.csv`](TODO.csv) | the task file: open work only, one row per task |
-| [`TODO_LEDGER.csv`](TODO_LEDGER.csv) | finished rows, moved whole under the same header; searched, never loaded |
+| [`TODO.toml`](TODO.toml) | the authoritative store for open tasks, written through `records` |
+| [`TODO_LEDGER.toml`](TODO_LEDGER.toml) | the authoritative store for finished tasks, written through `records` |
+| [`TODO.csv`](TODO.csv), [`TODO_LEDGER.csv`](TODO_LEDGER.csv) | compatibility exports for existing readers, regenerated in the same commit as a task store change |
 | [`COST_TASKS.toml`](COST_TASKS.toml) | the cost store: one record per finished task, its time and tokens, for the fleet cost study (C-50, C-64); written through llm-skills' `records` tool by project-assistant's `cost-task.sh`, never by hand |
 | [`COST_TASKS.csv`](COST_TASKS.csv) | the CSV export of `COST_TASKS.toml`, rebuilt by `cost-task.sh` on each write and kept for its readers (C-64); never edited by hand |
 | [`HISTORY.toml`](HISTORY.toml) | the typed history: one `[[event]]` per thing the chief should find again (C-67); written by the `records` tool from a records worktree, never by hand, never edited after |
 | this file | the heartbeat and the map |
 | `/srv/project-assistant/registry/knit-md-docx-rs.txt` | the registry entry the chief reads (outside the repository) |
 
-**The task file's vocabulary.** Both files carry the fleet's one header (C-19 in project-assistant
+**The task file's vocabulary.** Both CSV exports carry the fleet's one header (C-19 in project-assistant
 `references/conventions.md`): `ID,Task,Status,Raised,Due,Waits on,Note,Assistant,Project,Subproject,Sub-subproject,Details`.
 IDs are `K-` and three digits. Open states: `Open`, `Blocked`. A finished row takes `Done` or
 `Superseded` and moves to the ledger in the same edit. `Task` is a short title (80 characters at

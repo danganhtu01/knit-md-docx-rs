@@ -28,3 +28,19 @@ TODO_LEDGER.csv imported and round-tripped byte for byte with eight records, zer
 The task CSVs remain authoritative until the Notion writer switches in AB-1865.
 No LS-T-0933 record kinds are present.
 """
+
+[[event]]
+id = "EV-0003"
+status = "records"
+when = "202612011433VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Switched task records to TOML after the Notion writer landed"
+refs = ["R-4077","AB-1865","EV-0002"]
+details = """
+Archived pre-switch main at archive/main/202612011433VN.
+The live store and ledger imported one and eight rows respectively.
+Both CSV exports matched their originals byte for byte and remain available for existing readers.
+AB-1865 merge 899c9190e is an ancestor of claude-assistant origin/main.
+No live Notion edit was sent.
+"""
