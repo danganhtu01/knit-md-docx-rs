@@ -30,7 +30,7 @@
 
 ```
 [dependencies]
-docx-rs = "0.4"
+docx-rs = { package = "knit-md-docx-rs", version = "0.4" }
 ```
 
 ### Browser/Node.js

@@ -1,6 +1,6 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-12-01T14:33:17+07:00** — The task stores switched to TOML after the Notion writer gained records support. Both CSV exports were verified byte for byte. K-008 remains deferred. See [HISTORY.toml](HISTORY.toml).
+> **last write-back: 2026-12-04T02:58:42+07:00** — Corrected the fork installation example and routed both repositories to the authoritative task stores. See [HISTORY.toml](HISTORY.toml) for the housekeeping audit.
 
 The owner's fork of [bokuweb/docx-rs](https://github.com/bokuweb/docx-rs), a `.docx` writer and
 reader in Rust. The crate in [`docx-core/`](docx-core/) is published under the package name
@@ -27,7 +27,7 @@ Consumers outside the pair, found from their code (first 2026-09-24, rechecked 2
 - **os-config and terminal-config** — terminal-config (`/srv/GitHub/terminal-config`, its own repository,
   driven from os-config's `LOOP.md`) installs the CLI on every machine from its tagged GitHub
   releases, pinned in terminal-config's `pins.conf` (`KNIT_MD_DOCX_PIN`, with each asset's SHA-256). The
-  release pipeline was built under K-003, now in [`TODO_LEDGER.csv`](TODO_LEDGER.csv).
+  release pipeline was built under K-003, now in [`TODO_LEDGER.toml`](TODO_LEDGER.toml).
 
 ## Where the state lives
 
@@ -97,7 +97,7 @@ index: FILES.md
 | Directory or file | What it is |
 | --- | --- |
 | [`docx-core/`](docx-core/README.md) | the crate `knit-md-docx-rs`: `src/` (documents, reader, xml builder), `tests/`, `examples/`, `benches/`; its [`README.md`](docx-core/README.md) is the crates.io readme, a byte copy of the root [`README.md`](README.md) kept because cargo packages only files inside `docx-core/`; edit both together. Every code file is listed in [`FILES.md`](FILES.md) |
-| `docx-wasm/` | upstream's WebAssembly/JavaScript binding; not used by the pair; kept in its language under R-1580 (K-005 in [`TODO_LEDGER.csv`](TODO_LEDGER.csv)). Every file is listed in [`FILES.md`](FILES.md) |
+| `docx-wasm/` | upstream's WebAssembly/JavaScript binding; not used by the pair; kept in its language under R-1580 (K-005 in [`TODO_LEDGER.toml`](TODO_LEDGER.toml)). Every file is listed in [`FILES.md`](FILES.md) |
 | [`FILES.md`](FILES.md) | the per-file index of `docx-core/`, `docx-wasm/`, `fixtures/` and `docs/`, written from `git ls-files` by [`scripts/files-index.sh`](scripts/files-index.sh); run it after an upstream merge, never edit the index by hand |
 | [`scripts/files-index.sh`](scripts/files-index.sh) | writes [`FILES.md`](FILES.md); `--check` says whether it is current |
 | `fixtures/` | data: `.docx` fixtures the reader tests open, each unpacked into its parts |

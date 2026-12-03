@@ -44,3 +44,19 @@ Both CSV exports matched their originals byte for byte and remain available for 
 AB-1865 merge 899c9190e is an ancestor of claude-assistant origin/main.
 No live Notion edit was sent.
 """
+
+[[event]]
+id = "EV-0004"
+status = "records"
+when = "202612040259VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Audited and corrected the writer and converter information graph"
+refs = ["R-4555","K-008"]
+details = """
+Corrected the Rust installation example in both identical README copies, pointed task references at the TOML sources, and clarified the generated file index scope.
+The file index now uses the C locale for stable sorting.
+Converter main 911c27f points to the hub task stores and names the correct field.
+K-008 remains deferred and task CSV exports still match. verify-project flagged historical commit identities in the sampled history.
+Those published commits were preserved and future author configuration already matches C-7.
+"""
