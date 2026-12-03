@@ -64,7 +64,8 @@ render() {
 # Files of upstream's trees
 
 Referenced by: [`MASTER.md`](MASTER.md), which maps these trees by directory. This index lists
-every tracked file under `docx-core/`, `docx-wasm/`, `fixtures/` and `docs/`, under its directory.
+the tracked files under `docx-core/`, `docx-wasm/`, `fixtures/` and `docs/` by directory.
+`MASTER.md` maps the crate README and licence directly.
 It is written by [`scripts/files-index.sh`](scripts/files-index.sh) from `git ls-files`; never edit
 it by hand. Run `sh scripts/files-index.sh` after an upstream merge or after adding or removing a
 file there, and `sh scripts/files-index.sh --check` to see whether it is current.
@@ -81,7 +82,7 @@ EOF
            else if (d ~ /^docx-core\/tests\/output\//) d = "docx-core/tests/output"
            else sub(/\/[^\/]*$/, "", d)
            print d "\t" $0 }' \
-    | sort -t "$(printf '\t')" -k1,1 -k2,2 \
+    | LC_ALL=C sort -t "$(printf '\t')" -k1,1 -k2,2 \
     | { prev=""
         while IFS="$(printf '\t')" read -r dir file; do
           if [ "$dir" != "$prev" ]; then
