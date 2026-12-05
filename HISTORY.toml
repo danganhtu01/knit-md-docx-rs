@@ -60,3 +60,19 @@ Converter main 911c27f points to the hub task stores and names the correct field
 K-008 remains deferred and task CSV exports still match. verify-project flagged historical commit identities in the sampled history.
 Those published commits were preserved and future author configuration already matches C-7.
 """
+
+[[event]]
+id = "EV-0005"
+status = "records"
+when = "202612051932VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Prepared the project handoff from Codex to Claude"
+refs = ["EV-0003","EV-0004","K-008"]
+details = """
+Task-store migration and housekeeping are complete.
+K-008 remains deferred.
+No helper has pending work or an uncollected result.
+The two completed Codex helper units are identified in the resume note.
+Production awaits placement by llm-models.
+"""
