@@ -1,6 +1,8 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-12-04T02:58:42+07:00** — Corrected the fork installation example and routed both repositories to the authoritative task stores. See [HISTORY.toml](HISTORY.toml) for the housekeeping audit.
+> **last write-back: 2026-12-05T19:32:52+07:00** — Handoff to Claude. The task-store migration and housekeeping are complete (EV-0003 and EV-0004 in [HISTORY.toml](HISTORY.toml)). K-008 is the sole open row and is deferred in [TODO.toml](TODO.toml). Production resumes when llm-models assigns work.
+
+Both Codex helpers finished in the hub checkout on `main` (worktree `/srv/GitHub/knit-md-docx-rs`). Their session run identifiers were `/root/port_audit` for the task-store proofs and `/root/housekeeping` for the file-map audit. Neither had a separate branch or worktree. The converter checkout is `/srv/GitHub/knit-md-docx` on `main` at `911c27f`. There are no in-flight units to collect.
 
 The owner's fork of [bokuweb/docx-rs](https://github.com/bokuweb/docx-rs), a `.docx` writer and
 reader in Rust. The crate in [`docx-core/`](docx-core/) is published under the package name
