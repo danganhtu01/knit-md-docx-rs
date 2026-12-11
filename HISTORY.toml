@@ -91,3 +91,20 @@ Rows F1, F4, F5 and F6 are about the registry entry, which lies outside my repos
 Rows F3, F7 and F8 sat on a line of the owner file that the range check barred, so I did not read them.
 Where the file differs from my tree, my tree wins.
 """
+
+[[event]]
+id = "EV-0007"
+status = "records"
+when = "202612110735VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Atlas's re-issued row F3 (R-4844 part 2): the registry's agent, session, harness and name lines are stale, my tree already records the T3 thread; nothing to change in the repository"
+refs = ["R-4844"]
+details = """
+Row F3 is about /srv/project-assistant/registry/knit-md-docx-rs.txt lines 3, 35, 39 and 40 and the missing name line.
+They still name the September background session, a November session and a Codex session.
+MASTER.md already records the T3 thread, its name, model and effort, and that this thread is the only writer, so my tree needs no change.
+The registry lines are outside my repository; the name line belongs to claude-assistant's fl_set_name, so I left them for claude-assistant.
+The thread name's stamp source (first commit bb0f37f at 201909120128 local) is as MASTER.md records it.
+Where the owner file differs from my tree, my tree wins.
+"""
