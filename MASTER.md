@@ -1,6 +1,6 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-12-07T18:10:00+07:00** — Filed the pwsh -NoProfile row from the LS-T-0771 survey. Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5. Handoff to Claude. The task-store migration and housekeeping are complete (EV-0003 and EV-0004 in [HISTORY.toml](HISTORY.toml)). K-008 is the sole open row and is deferred in [TODO.toml](TODO.toml). Production resumes when llm-models assigns work.
+> **last write-back: 2026-12-11T07:01:00+07:00** — Corrected this line to atlas's second check (R-4844): two open rows, and a heartbeat time that follows its commit. K-010 (pwsh -NoProfile row from the LS-T-0771 survey) was filed on 2026-12-07. Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5. Handoff to Claude. The task-store migration and housekeeping are complete (EV-0003 and EV-0004 in [HISTORY.toml](HISTORY.toml)). Two rows are open in [TODO.toml](TODO.toml): K-008 (release-script hardening, held by R-2719) and K-010 (decide `-NoProfile` on the Windows package step of `release.yml`, held until llm-models or the chief says to change it). Production resumes when llm-models assigns work.
 
 Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5, name 201909120128_knit-md-docx-rs_2, model claude-sonnet-5-5, effort medium, 2026-12-06. The name's stamp source: first commit bb0f37f2c2f2 at 201909120128 local; 1 harness-list rows. The old session is stopped; this thread is the only writer.
 

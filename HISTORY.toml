@@ -76,3 +76,18 @@ No helper has pending work or an uncollected result.
 The two completed Codex helper units are identified in the resume note.
 Production awaits placement by llm-models.
 """
+
+[[event]]
+id = "EV-0006"
+status = "records"
+when = "202612110701VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Corrected MASTER.md line 3 to atlas's second check: two open rows (K-008, K-010) and a heartbeat time after its commit; registry lines left to claude-assistant"
+refs = ["R-4844","K-008","K-010"]
+details = """
+Atlas's owner file rows F2 and F9 were true of my tree and are fixed in MASTER.md.
+Rows F1, F4, F5 and F6 are about the registry entry, which lies outside my repository: its note still lists K-009 as Open and omits K-010; its skill-version and conventions-version lines are stale; its task-file, ledger and writes lines name the CSV exports rather than the TOML stores; its ledger-state line omits Superseded.
+Rows F3, F7 and F8 sat on a line of the owner file that the range check barred, so I did not read them.
+Where the file differs from my tree, my tree wins.
+"""
