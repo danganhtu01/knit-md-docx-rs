@@ -1,4 +1,9 @@
 # event records (conventions.md C-64). One field a line, written by the records tool; a hand edit stays allowed and records check reads it.
+# <!-- facts -->
+# role: event records of knit-md-docx-rs
+# referenced-by: MASTER.md
+# points-to: none
+# <!-- end facts -->
 
 [[event]]
 id = "EV-0001"
@@ -107,4 +112,18 @@ MASTER.md already records the T3 thread, its name, model and effort, and that th
 The registry lines are outside my repository; the name line belongs to claude-assistant's fl_set_name, so I left them for claude-assistant.
 The thread name's stamp source (first commit bb0f37f at 201909120128 local) is as MASTER.md records it.
 Where the owner file differs from my tree, my tree wins.
+"""
+
+[[event]]
+id = "EV-0008"
+status = "records"
+when = "202612190159VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "04:00 integrity round: added the facts block to the four TOML stores; check-graph 4 warnings to 0"
+refs = ["C-22.9"]
+details = """
+Origin/main was even at 2494761 before the sweep. check-graph named STORE-FACTS-MISSING on COST_TASKS.toml, HISTORY.toml, TODO.toml and TODO_LEDGER.toml; check-graph --write added a facts block to each (role, referenced-by MASTER.md, points-to none).
+After: 0 errors, 0 warnings; records check 0 findings; prove-move byte-equal for the three CSV pairs.
+No delete needed.
 """

@@ -1,4 +1,9 @@
 # cost records (conventions.md C-64). One field a line, written by the records tool; a hand edit stays allowed and records check reads it.
+# <!-- facts -->
+# role: cost records of knit-md-docx-rs; COST_TASKS.csv is its export
+# referenced-by: MASTER.md
+# points-to: COST_TASKS.csv
+# <!-- end facts -->
 
 [[cost]]
 task_id = "11521"

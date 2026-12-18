@@ -1,4 +1,9 @@
 # task_done records (conventions.md C-64). One field a line, written by the records tool; a hand edit stays allowed and records check reads it.
+# <!-- facts -->
+# role: task_done records of knit-md-docx-rs; TODO_LEDGER.csv is its export
+# referenced-by: MASTER.md, TODO.toml
+# points-to: TODO_LEDGER.csv
+# <!-- end facts -->
 
 [[task_done]]
 id = "K-001"
