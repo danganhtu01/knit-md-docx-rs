@@ -1,6 +1,6 @@
 # knit-md-docx-rs — master
 
-> **last write-back: 2026-12-19T02:00:00+07:00** — 04:00 integrity round: added the facts blocks to the four TOML stores (EV-0008). Before that, corrected this line to atlas's second check (R-4844): two open rows, and a heartbeat time that follows its commit. K-010 (pwsh -NoProfile row from the LS-T-0771 survey) was filed on 2026-12-07. Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5. Handoff to Claude. The task-store migration and housekeeping are complete (EV-0003 and EV-0004 in [HISTORY.toml](HISTORY.toml)). Two rows are open in [TODO.toml](TODO.toml): K-008 (release-script hardening, held by R-2719) and K-010 (decide `-NoProfile` on the Windows package step of `release.yml`, held until llm-models or the chief says to change it). Production resumes when llm-models assigns work.
+> **last write-back: 2026-12-24T22:30:00+07:00** — K-008 taken up (the chief released R-2719's hold on 2026-12-24), K-010 marked Blocked, and the consumer list corrected to atlas's audit. Before that, 04:00 integrity round: added the facts blocks to the four TOML stores (EV-0008). Before that, corrected this line to atlas's second check (R-4844): two open rows, and a heartbeat time that follows its commit. K-010 (pwsh -NoProfile row from the LS-T-0771 survey) was filed on 2026-12-07. Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5. Handoff to Claude. The task-store migration and housekeeping are complete (EV-0003 and EV-0004 in [HISTORY.toml](HISTORY.toml)). Two rows are live in [TODO.toml](TODO.toml): K-008 (release-script hardening, being worked) and K-010 (decide `-NoProfile` on the Windows package step of `release.yml`, Blocked until llm-models or the chief says to change it).
 
 Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5, name 201909120128_knit-md-docx-rs_2, model claude-sonnet-5-5, effort medium, 2026-12-06. The name's stamp source: first commit bb0f37f2c2f2 at 201909120128 local; 1 harness-list rows. The old session is stopped; this thread is the only writer.
 
@@ -22,12 +22,14 @@ The owner calls the pair **knit-md-docx-rs**, and one assistant owns both reposi
 | `/srv/GitHub/knit-md-docx-rs` (this one, the hub) | the writer library, package `knit-md-docx-rs` | — |
 | `/srv/GitHub/knit-md-docx` (entry point `MASTER.md`) | the Markdown-to-docx converter `rust_knit_md_docx` and its CLI `knit-md-docx` | path dependency on `../knit-md-docx-rs/docx-core` |
 
-Consumers outside the pair, found from their code (first 2026-09-24, rechecked 2026-10-18):
+Consumers outside the pair, found from their code (first 2026-09-24, rechecked 2026-12-24):
 
-- **ff-lc-app** — `rust_knit_md_docx` as a path dependency with `default-features = false`; its
-  Dockerfile copies both repositories in as named build contexts, which is why each has a
-  `.dockerignore`.
-- **llm-skills** — the `deutsch-perfekt-glossieren` skill knits with the `knit-md-docx` binary.
+- **llm-assistant** — `knit-md-docx-rs` (`docx_rs`) as a path dependency on `docx-core` with
+  `default-features = false`, used by its render server (`src/render.rs`); its image build takes
+  `docx-core` as a named build context. It does not use the converter.
+- **finfan** (`.tools/phu-luc-thang`) — the library from crates.io, `knit-md-docx-rs = "0.4.20"`.
+- **llm-skills** — the same crates.io library in `draft/scripts/docx-recipe`, and the
+  `deutsch-perfekt-glossieren` skill knits with the `knit-md-docx` binary.
 - **os-config and terminal-config** — terminal-config (`/srv/GitHub/terminal-config`, its own repository,
   driven from os-config's `LOOP.md`) installs the CLI on every machine from its tagged GitHub
   releases, pinned in terminal-config's `pins.conf` (`KNIT_MD_DOCX_PIN`, with each asset's SHA-256). The
@@ -80,7 +82,7 @@ Root files:
 | [`makefile`](makefile) | `test`, `lint`, and upstream's visual regression targets |
 | [`rust-toolchain`](rust-toolchain), [`rustfmt.toml`](rustfmt.toml) | toolchain pin and format settings |
 | [`renovate.json`](renovate.json) | upstream's dependency bot settings |
-| [`.dockerignore`](.dockerignore) | keeps everything but `docx-core` out of ff-lc-app's build context |
+| [`.dockerignore`](.dockerignore) | keeps everything but `docx-core` out of a consumer's named build context (llm-assistant's) |
 | [`.gitignore`](.gitignore) | ignore rules |
 | [`hello.docx`](hello.docx), [`hello.json`](hello.json), [`image.docx`](image.docx), [`logo.png`](logo.png) | upstream's sample outputs and logo |
 

@@ -127,3 +127,19 @@ Origin/main was even at 2494761 before the sweep. check-graph named STORE-FACTS-
 After: 0 errors, 0 warnings; records check 0 findings; prove-move byte-equal for the three CSV pairs.
 No delete needed.
 """
+
+[[event]]
+id = "EV-0009"
+status = "records"
+when = "202612242227VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "K-008 taken up after its hold was released, K-010 set to Blocked, consumer list and two registry lines corrected to atlas's audit of 24 December"
+refs = ["R-2719","K-008","K-010"]
+details = """
+The chief's word of 24 Dec 20:46, relayed by atlas, ends R-2719's hold on K-008.
+K-010 is Blocked on ask:chief-assistant.
+MASTER.md no longer names ff-lc-app (removed from OVH 21 Nov); found from Cargo.toml files: llm-assistant (path dependency on docx-core), finfan and llm-skills (crates.io 0.4.20).
+No library consumer of the converter crate was found.
+Registry note and host-only lines corrected.
+"""
