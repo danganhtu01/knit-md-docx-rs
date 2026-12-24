@@ -172,3 +172,18 @@ Five hardening notes in release.sh plus scripts/test-release-offline.sh.
 Not yet run.
 The helper ran sh -n and shellcheck on OVH, which C-20.3 puts on corsair; no script under change was executed.
 """
+
+[[event]]
+id = "EV-0012"
+status = "broke"
+when = "202612242252VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "K-008: the agent started a corsair test without the chief's GO, on a wrong reading of 'go on'; stopped by its handle, nothing left running"
+refs = ["K-008"]
+details = """
+The chief then refused that launcher: no s1 gate lock, no stopcorsair check, no time limit, so it could run beside another lane's job.
+It ran about one to two minutes in a throwaway container.
+A queue note to windows-corsair was sent before it; no slot was asked from llm-models.
+From now: a GO is only a message that says GO and names the sha.
+"""
