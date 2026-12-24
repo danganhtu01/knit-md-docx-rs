@@ -158,3 +158,17 @@ The token has gist, read:org, repo.
 No other route was tried.
 Means proposed to the chief: add the scope (his login) or name a host that may push workflow files.
 """
+
+[[event]]
+id = "EV-0011"
+status = "progress"
+when = "202612242245VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "K-008 built and committed as f28a5a3 on its lane branch, reviewed, waiting for the chief's GO to test on corsair"
+refs = ["K-008","R-4024"]
+details = """
+Five hardening notes in release.sh plus scripts/test-release-offline.sh.
+Not yet run.
+The helper ran sh -n and shellcheck on OVH, which C-20.3 puts on corsair; no script under change was executed.
+"""
