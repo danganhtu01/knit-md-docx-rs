@@ -187,3 +187,17 @@ It ran about one to two minutes in a throwaway container.
 A queue note to windows-corsair was sent before it; no slot was asked from llm-models.
 From now: a GO is only a message that says GO and names the sha.
 """
+
+[[event]]
+id = "EV-0013"
+status = "landed"
+when = "202612250131VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "K-008 landed: the release script hardening passed its offline test on corsair and is on knit-md-docx main as 90aae6a"
+refs = ["K-008","EV-0012","R-4024"]
+details = """
+One run of k008/gate.sh (75065bb9) on the chief's GO by sha and llm-models' slot word, corsair run 202612250127_knit-md-docx-rs_1, 01:27:30 to 01:29:39: RESULT PASS, red run fails b to j and passes a, green 11 of 11.
+Landed with land.sh: archive/main/202612250130VN = 911c27f, merge 90aae6a, same tree as the tested f28a5a3.
+The agent had listed and read two skill scripts through the ~/.claude/skills link, against the bar on .claude folders; from here the llm-skills paths are used.
+"""
