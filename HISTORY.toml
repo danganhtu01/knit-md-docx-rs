@@ -143,3 +143,18 @@ MASTER.md no longer names ff-lc-app (removed from OVH 21 Nov); found from Cargo.
 No library consumer of the converter crate was found.
 Registry note and host-only lines corrected.
 """
+
+[[event]]
+id = "EV-0010"
+status = "refusal"
+when = "202612242243VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "K-010: GitHub refused the push of the workflow change for want of workflow scope on the OVH gh login; commit 753deec stays on its local branch"
+refs = ["K-010","C-52"]
+details = """
+Verbatim: refusing to allow an OAuth App to create or update workflow `.github/workflows/release.yml` without `workflow` scope.
+The token has gist, read:org, repo.
+No other route was tried.
+Means proposed to the chief: add the scope (his login) or name a host that may push workflow files.
+"""
