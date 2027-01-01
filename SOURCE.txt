@@ -3,7 +3,8 @@ licence:  MIT
 taken:    2026-06-09
 changed:  the fork's commits after ab871c0 on main (git log ab871c0..main): OMML equations,
           run-level superscript/subscript, paragraph borders, w:lang and the East Asian
-          compatibility switch, the crate renamed to knit-md-docx-rs, edition 2024 and Rust 1.99.
+          compatibility switch, a stable write order for hyperlink relationships and custom
+          properties (K-009), the crate renamed to knit-md-docx-rs, edition 2024 and Rust 1.99.
           LICENSE is upstream's text unchanged; docx-core/LICENSE is a byte copy of it (a73f801),
           kept so that the crates.io package carries the licence.
 
