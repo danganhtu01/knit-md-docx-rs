@@ -201,3 +201,22 @@ One run of k008/gate.sh (75065bb9) on the chief's GO by sha and llm-models' slot
 Landed with land.sh: archive/main/202612250130VN = 911c27f, merge 90aae6a, same tree as the tested f28a5a3.
 The agent had listed and read two skill scripts through the ~/.claude/skills link, against the bar on .claude folders; from here the llm-skills paths are used.
 """
+
+[[event]]
+id = "EV-0014"
+status = "landed"
+when = "202701012153VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "Records sweep and row review done (R-5613): the one live row, K-010, is still wanted and waits on a step of the owner's; the map, readmes, release steps and registry entry corrected"
+refs = ["R-5613", "K-010", "EV-0013"]
+details = """
+Integrity sweep 2027-01-01 21:51: check-graph 0 errors 0 warnings in both repositories, records check 0 findings, CSV exports match their stores, no open pull or uncommitted change.
+Rows checked: 1 (K-010), closed: 0.
+Still wanted: origin/main of the converter still has shell: pwsh on the Windows package step.
+Still blocked: the gh login on OVH has no workflow scope.
+The step is his and stands in My tasks; the row links to it and holds no date.
+Wrong and mended: the converter's release steps left out Cargo.lock and told the reader to push a tag by hand; the fork notice listed w:lang and the East Asian switch as published when they are on main only; the map named an old converter commit and missed the consumers career and deutsch-learn and finfan's use of the command; file counts and K-009 in CODE_BREAKDOWN and SOURCE.txt; the removed ff-lc-app named in two comments; the registry note, agent line and skill versions.
+Commits: knit-md-docx 0f93be1; knit-md-docx-rs f2288a1 and fb363bf.
+Left: ledger-state in the registry entry says Done where the ledger also holds Superseded rows (no lane command writes that line); atlas reads OVH's installed knit-md-docx as 0.3.0, not the pinned 0.3.1, which terminal-config's next install run mends.
+"""
