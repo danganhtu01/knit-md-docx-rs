@@ -4,7 +4,7 @@
 
 Started in T3 Code, thread mcp:160544fe-923d-41a6-bf9e-0e5b1393dfa5, name 201909120128_knit-md-docx-rs_2, model claude-sonnet-5-5, effort medium, 2026-12-06. The name's stamp source: first commit bb0f37f2c2f2 at 201909120128 local; 1 harness-list rows. The old session is stopped; this thread is the only writer.
 
-No helper is running. Both repositories are worked in place on `main`. One change is committed and not yet pushed: K-010's, commit `753deec` on the converter's local branch `lane/K-010-noprofile` (worktree `/srv/work/build/knit-md-docx-rs/wt-k010`). The worktree `wt-k008` beside it holds K-008's branch, which is landed.
+No helper is running. Both repositories are worked in place on `main`. One change is committed and not yet pushed: K-010's, on the converter's local branch `lane/K-010-noprofile` (worktree `/srv/work/build/knit-md-docx-rs/wt-k010`). The worktree `wt-k008` beside it holds K-008's branch, which is landed.
 
 The owner's fork of [bokuweb/docx-rs](https://github.com/bokuweb/docx-rs), a `.docx` writer and
 reader in Rust. The crate in [`docx-core/`](docx-core/) is published under the package name
