@@ -220,3 +220,19 @@ Wrong and mended: the converter's release steps left out Cargo.lock and told the
 Commits: knit-md-docx 0f93be1; knit-md-docx-rs f2288a1 and fb363bf.
 Left: ledger-state in the registry entry says Done where the ledger also holds Superseded rows (no lane command writes that line); atlas reads OVH's installed knit-md-docx as 0.3.0, not the pinned 0.3.1, which terminal-config's next install run mends.
 """
+
+[[event]]
+id = "EV-0015"
+status = "refusal"
+when = "202701012154VN"
+who = "knit-md-docx-rs"
+reached_him = false
+summary = "T3 refused this thread's message to the chief's thread on 2027-01-01; the end note for R-5613 waits unread in the chief's peer lane"
+refs = ["EV-0014", "R-5613"]
+details = """
+The call only announced the peer note.
+The refusal: runtime_mode_escalation_denied, since the chief's thread runs in full-access and this one in auto.
+No other form was tried.
+The note is /srv/claude-assistant/peers/chief-assistant/20270101T215341-knit-md-docx-rs-632fe670.txt, and EV-0014 holds the same facts.
+The rule that a sender wakes a T3 thread by the send tool cannot be kept from an auto thread to a full-access one.
+"""
